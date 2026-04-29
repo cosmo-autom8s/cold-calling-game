@@ -14,17 +14,21 @@ type DashboardProps = {
 };
 
 const ACTION_ICONS: Record<ActionType, string> = {
-  COLD_CALL: "☎",
-  BOOKED_CALL: "📜",
-  BUILT_MOCKUP: "🖌",
-  FOLLOW_UP_RESPONDED: "✉",
-  PRESENTED_MOCKUP: "📹",
-  SIGNED_CLIENT: "🤝",
+  COLD_CALL: "☎️",
+  BOOKED_CALL: "📗",
+  BUILT_MOCKUP: "🎨",
+  FOLLOW_UP_RESPONDED: "💌",
+  PRESENTED_MOCKUP: "🎁",
+  SIGNED_CLIENT: "⭐️",
 };
 
 export function Dashboard({ data }: DashboardProps) {
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
+  const todayDate = new Date(`${data.todayKey}T12:00:00`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+  });
 
   async function runAction(type: ActionType) {
     setIsSaving(true);
@@ -70,16 +74,12 @@ export function Dashboard({ data }: DashboardProps) {
 
         <div className="clientTrack">
           <p>Client Stars</p>
-          <div className="clientMilestone bronze">🥉<span>10</span></div>
-          <div className="clientMilestone silver">🥈<span>25</span></div>
-          <div className="clientMilestone trophy">🏆<span>50</span></div>
+          <div className="clientMilestone bronze" aria-label="10 client milestone">🥉</div>
+          <div className="clientMilestone silver" aria-label="25 client milestone">🥈</div>
+          <div className="clientMilestone trophy" aria-label="50 client milestone">🏆</div>
           <div className="clientBar">
             <span className="barFill clients" style={{ width: `${data.clientProgressPercent}%` }} />
-            <div className="clientStars" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <span key={index}>★</span>
-              ))}
-            </div>
+            <span className="clientStartStar" aria-hidden="true">⭐️</span>
             <strong>
               {data.totalClients} / {CLIENT_GOAL} Clients
             </strong>
@@ -88,7 +88,7 @@ export function Dashboard({ data }: DashboardProps) {
 
         <div className="xpTrack">
           <div className="levelBadge">
-            <span>Lv.</span>
+            <span>Level</span>
             <strong>{data.level.current}</strong>
           </div>
           <div className="xpContent">
@@ -103,7 +103,7 @@ export function Dashboard({ data }: DashboardProps) {
         <section className="questBoard">
           <div className="questBanner">Today&apos;s Quest</div>
           <div className="questMeta">
-            <span>🗓 Date: {data.todayKey}</span>
+            <span>🗓 Date: {todayDate}</span>
             <span>🔥 Streak: {data.callingStreak} days 🔥</span>
           </div>
 
