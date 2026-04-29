@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GameActionType {
+  COLD_CALL
+  BOOKED_CALL
+  BUILT_MOCKUP
+  FOLLOW_UP_RESPONDED
+  PRESENTED_MOCKUP
+  SIGNED_CLIENT
+}
+
+model User {
+  id           String       @id @default(cuid())
+  username     String       @unique
+  email        String?      @unique
+  displayName  String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  actions      GameAction[]
+}
+
+model GameAction {
+  id         String         @id @default(cuid())
+  userId     String
+  type       GameActionType
+  xp         Int
+  actionDate DateTime
+  note       String?
+  createdAt  DateTime       @default(now())
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, actionDate])
+  @@index([userId, type])
+}
