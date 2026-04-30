@@ -575,6 +575,252 @@ a {
   filter: drop-shadow(2px 2px 0 #3b2216);
 }
 
+.calendarShell {
+  padding: 0;
+}
+
+.calendarBoard {
+  min-height: min(760px, calc(100vh - 20px));
+  padding: 150px 5% 46px;
+}
+
+.calendarHeader .titlePlaque {
+  min-width: min(460px, 54vw);
+}
+
+.calendarPlayerPanel {
+  min-width: 240px;
+}
+
+.calendarPlayerPanel .treasureButton {
+  align-items: center;
+  display: grid;
+  place-items: center;
+}
+
+.calendarQuestLayout {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  margin: 0 auto 58px;
+  width: min(1100px, 92%);
+}
+
+.calendarPanel {
+  background: linear-gradient(#7a4a30, #4b2c24);
+  border: 5px solid #1e1716;
+  box-shadow:
+    inset 0 0 0 4px #a5673f,
+    0 6px 0 #312019;
+  color: #fff;
+  padding: 44px 26px 24px;
+  position: relative;
+}
+
+.calendarBanner {
+  font-size: clamp(18px, 2vw, 26px);
+  padding: 8px 30px;
+  top: -29px;
+}
+
+.calendarPanelHeader {
+  align-items: end;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 16px;
+  text-align: left;
+  text-shadow: 2px 2px 0 #000;
+  text-transform: uppercase;
+}
+
+.calendarPanelHeader > div {
+  text-align: center;
+}
+
+.calendarPanelHeader a {
+  background: linear-gradient(#c7834a, #8b4c2b);
+  border: 3px solid #2b160f;
+  box-shadow:
+    inset 0 0 0 2px #e6a86d,
+    0 3px 0 #170c08;
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 1000;
+  padding: 8px 10px;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+  white-space: nowrap;
+}
+
+.calendarPanelHeader p {
+  color: #ffdca0;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 1000;
+  margin-bottom: 4px;
+}
+
+.calendarPanelHeader h2,
+.calendarPanelHeader strong {
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 22px;
+  font-weight: 1000;
+}
+
+.calendarGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendarDay {
+  aspect-ratio: 1;
+  background: linear-gradient(#2e3440, #171923);
+  border: 3px solid #090a0f;
+  box-shadow:
+    inset 0 0 0 3px #697280,
+    0 3px 0 #281a14;
+  color: #fff;
+  display: grid;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px;
+  position: relative;
+  text-align: left;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.calendarDay.selected {
+  border-color: #ffd35f;
+  box-shadow:
+    inset 0 0 0 3px #b87625,
+    0 3px 0 #281a14,
+    0 0 0 3px rgba(255, 211, 95, 0.35);
+}
+
+.calendarDayNumber {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 1000;
+  line-height: 1;
+  position: absolute;
+  right: 7px;
+  top: 7px;
+}
+
+.calendarDay strong {
+  align-self: center;
+  color: #ffd35f;
+  font-size: clamp(16px, 1.7vw, 26px);
+  font-weight: 1000;
+  justify-self: center;
+  line-height: 1;
+  margin-top: 8px;
+}
+
+.calendarDay small {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  justify-self: center;
+}
+
+.monthlyXpTile {
+  aspect-ratio: auto;
+  background: linear-gradient(#ffe27d, #b87625);
+  border-color: #543017;
+  box-shadow:
+    inset 0 0 0 3px #ffe9bd,
+    0 3px 0 #2b160f;
+  grid-column: span 2;
+  justify-items: center;
+  min-height: 0;
+  text-align: center;
+}
+
+.monthlyXpTile span {
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 1000;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #000;
+  text-transform: uppercase;
+}
+
+.monthlyXpTile strong {
+  color: #ffe35e;
+  font-size: clamp(24px, 2.2vw, 36px);
+}
+
+.monthlyXpTile small {
+  color: #fff;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.dayPanel .countEditor {
+  gap: 9px;
+}
+
+.dayPanel .countEditor label {
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 1000;
+  text-shadow: 1px 1px 0 #000;
+  text-transform: uppercase;
+}
+
+.dayPanel .countEditor input {
+  background: #1c2b4d;
+  border-color: #697280;
+  color: #fff;
+  font-weight: 1000;
+  text-align: center;
+}
+
+.dayPanel .countEditor button,
+.dayPanel .primary {
+  background: linear-gradient(#c7834a, #8b4c2b);
+  border: 3px solid #2b160f;
+  box-shadow:
+    inset 0 0 0 2px #e6a86d,
+    0 4px 0 #170c08;
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-weight: 1000;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.activityPanel {
+  margin: 0 auto;
+  width: min(1100px, 92%);
+}
+
+.gameActivity {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gameActivity li {
+  background: linear-gradient(#2e3440, #171923);
+  border: 3px solid #090a0f;
+  box-shadow: inset 0 0 0 3px #697280;
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-weight: 1000;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.gameActivity small {
+  color: #ffdca0;
+}
+
 .topbar,
 .panelHeader,
 .account,
@@ -909,6 +1155,24 @@ h2 {
   color: var(--muted);
 }
 
+.activity.gameActivity li {
+  background: linear-gradient(#2e3440, #171923);
+  border: 3px solid #090a0f;
+  box-shadow: inset 0 0 0 3px #697280;
+  color: #fff;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-weight: 1000;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.activity.gameActivity strong {
+  color: #ffd35f;
+}
+
+.activity.gameActivity small {
+  color: #ffdca0;
+}
+
 .loginShell {
   display: grid;
   min-height: 100vh;
@@ -945,6 +1209,10 @@ h2 {
   .gameBoard {
     min-height: auto;
     padding: 132px 20px 28px;
+  }
+
+  .calendarBoard {
+    padding: 156px 20px 28px;
   }
 
   .gameHeader {
@@ -1017,6 +1285,20 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .calendarQuestLayout,
+  .gameActivity {
+    grid-template-columns: 1fr;
+  }
+
+  .calendarGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .calendarPanel,
+  .activityPanel {
+    width: 100%;
+  }
+
   .topbar,
   .panelHeader {
     align-items: flex-start;
@@ -1049,6 +1331,10 @@ h2 {
 
   .questTiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .calendarQuestLayout {
+    grid-template-columns: 1fr;
   }
 
   .todayCards {
